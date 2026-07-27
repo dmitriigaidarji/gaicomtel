@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAICOMTEL SRL — Engineering teams for web, games, and AI</title>
+<meta name="description" content="GAICOMTEL SRL builds production systems end to end — web applications, game clients and services, machine-learning pipelines, and the cloud infrastructure underneath.">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f4f5f7;
+  color:#10141c;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:#123a6b;text-decoration:none}
+a:hover{color:#0d2a4f}
+
+input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit}
+
+.mono{font-family:'IBM Plex Mono',monospace}
+
+.shell{max-width:1180px;margin:0 auto;padding-left:40px;padding-right:40px}
+
+/* ---------- header ---------- */
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(244,245,247,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid #dfe3e9;
+}
+
+.site-header .shell{
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.wordmark{display:flex;align-items:baseline;gap:8px;color:#10141c}
+.wordmark:hover{color:#10141c}
+.wordmark b{font-size:19px;font-weight:700;letter-spacing:-.4px}
+.wordmark .suffix{font-size:11px;color:#5f6b7d;letter-spacing:.6px}
+
+.site-nav{display:flex;align-items:center;gap:32px}
+/* Scoped to .nav-link so it doesn't outrank .btn-primary's white label. */
+.site-nav .nav-link{font-size:14px;color:#4c5666}
+.site-nav .nav-link:hover{color:#10141c}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  font-weight:500;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:#123a6b;
+  color:#fff;
+  border:0;
+  transition:background .15s;
+}
+.btn-primary:hover{background:#0d2a4f;color:#fff}
+
+.btn-secondary{
+  border:1px solid #cbd2dc;
+  background:#fff;
+  color:#10141c;
+  transition:border-color .15s,color .15s;
+}
+.btn-secondary:hover{border-color:#123a6b;color:#123a6b}
+
+.btn-sm{font-size:13.5px;padding:10px 18px}
+.btn-lg{font-size:15px;padding:14px 26px}
+.btn-lg.btn-secondary{padding:14px 22px}
+
+/* ---------- hero ---------- */
+
+.hero{padding-top:88px}
+
+.hero-inner{
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+  max-width:760px;
+}
+
+.eyebrow{
+  font-size:11.5px;
+  letter-spacing:1.6px;
+  color:#5f6b7d;
+}
+
+.hero h1{
+  margin:0;
+  font-size:62px;
+  line-height:1.03;
+  letter-spacing:-1.8px;
+  font-weight:600;
+  text-wrap:balance;
+}
+
+.hero-lede{
+  margin:0;
+  font-size:19px;
+  line-height:1.55;
+  color:#4c5666;
+  max-width:620px;
+  text-wrap:pretty;
+}
+
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:6px}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 24px;
+  font-size:11.5px;
+  color:#5f6b7d;
+  letter-spacing:.4px;
+  margin-top:10px;
+}
+
+/* ---------- section headings ---------- */
+
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.section-head h2{
+  margin:0;
+  font-size:38px;
+  line-height:1.1;
+  letter-spacing:-1px;
+  font-weight:600;
+}
+
+/* ---------- services ---------- */
+
+.services{padding-top:104px;scroll-margin-top:88px}
+
+.services .section-head{
+  padding-bottom:28px;
+  border-bottom:1px solid #dfe3e9;
+}
+
+.services-count{
+  font-size:11.5px;
+  letter-spacing:1.4px;
+  color:#5f6b7d;
+  padding-bottom:6px;
+  white-space:nowrap;
+}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:36px;
+}
+
+.service-card{
+  background:#fff;
+  border:1px solid #dfe3e9;
+  border-radius:10px;
+  padding:28px 26px 30px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.service-card:hover{border-color:#c3cddc;box-shadow:0 6px 22px rgba(16,20,28,.06)}
+
+.service-card .ordinal{font-size:11px;color:#767f90;letter-spacing:1px}
+.service-card h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.3px}
+.service-card p{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.6;
+  color:#4c5666;
+  text-wrap:pretty;
+}
+
+.service-card--cta{
+  background:#123a6b;
+  border-color:#123a6b;
+  color:#fff;
+}
+.service-card--cta:hover{border-color:#123a6b;box-shadow:none}
+.service-card--cta .ordinal{color:#8fabd4}
+.service-card--cta p{color:#c3d3e8}
+
+.cta-link{
+  margin-top:auto;
+  color:#fff;
+  font-size:14.5px;
+  font-weight:500;
+  border-bottom:1px solid rgba(255,255,255,.4);
+  align-self:flex-start;
+  padding-top:8px;
+  transition:border-color .15s;
+}
+.cta-link:hover{color:#fff;border-bottom-color:#fff}
+
+/* ---------- process ---------- */
+
+.process{
+  margin-top:104px;
+  background:#fff;
+  border-top:1px solid #dfe3e9;
+  border-bottom:1px solid #dfe3e9;
+  scroll-margin-top:68px;
+}
+
+.process .shell{padding-top:88px;padding-bottom:96px}
+
+.process .section-head{margin-bottom:52px}
+.process .section-head h2{max-width:520px}
+
+.process-intro{
+  margin:0;
+  font-size:15px;
+  line-height:1.6;
+  color:#4c5666;
+  max-width:360px;
+  text-wrap:pretty;
+}
+
+.stage-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:28px;
+}
+
+.stage{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  border-top:2px solid #123a6b;
+  padding-top:20px;
+}
+
+.stage .label{
+  font-size:12px;
+  color:#123a6b;
+  letter-spacing:1px;
+  font-weight:500;
+}
+
+.stage p{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.6;
+  color:#4c5666;
+  text-wrap:pretty;
+}
+
+/* ---------- contact ---------- */
+
+.contact{
+  padding-top:96px;
+  padding-bottom:104px;
+  scroll-margin-top:68px;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:72px;
+  align-items:start;
+}
+
+.contact-pitch{display:flex;flex-direction:column;gap:20px}
+
+.contact-pitch h2{
+  margin:0;
+  font-size:38px;
+  line-height:1.1;
+  letter-spacing:-1px;
+  font-weight:600;
+}
+
+.contact-pitch p{
+  margin:0;
+  font-size:16.5px;
+  line-height:1.6;
+  color:#4c5666;
+  text-wrap:pretty;
+}
+
+.direct{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  border-top:1px solid #dfe3e9;
+  padding-top:22px;
+  margin-top:6px;
+}
+
+.direct .label{font-size:11px;letter-spacing:1.4px;color:#5f6b7d}
+.direct-email{font-size:19px;font-weight:500;letter-spacing:-.3px}
+.direct .note{font-size:14px;color:#5f6b7d}
+
+/* ---------- form ---------- */
+
+.brief-form{
+  background:#fff;
+  border:1px solid #dfe3e9;
+  border-radius:10px;
+  padding:32px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:1px;
+  color:#5f6b7d;
+}
+
+.field input,
+.field select,
+.field textarea{
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:15px;
+  letter-spacing:0;
+  color:#10141c;
+  border:1px solid #cbd2dc;
+  border-radius:6px;
+  padding:11px 13px;
+  background:#fdfdfe;
+  outline:none;
+  transition:border-color .15s,background .15s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{border-color:#123a6b;background:#fff}
+
+.field select{appearance:none;-webkit-appearance:none}
+
+.field textarea{line-height:1.55;resize:vertical}
+
+.form-actions{display:flex;align-items:center;gap:16px;margin-top:4px}
+.btn-submit{font-size:15px;padding:14px 28px}
+.form-note{font-size:13px;color:#5f6b7d}
+
+.form-status{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:#123a6b;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer{background:#10141c;color:#fff}
+
+.site-footer .shell{
+  padding-top:36px;
+  padding-bottom:36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.footer-mark{display:flex;align-items:baseline;gap:8px}
+.footer-mark b{font-size:16px;font-weight:600;letter-spacing:-.3px}
+.footer-mark .suffix{font-size:11px;color:#7f8a9c;letter-spacing:.6px}
+
+.footer-meta{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  font-size:13.5px;
+  color:#767f90;
+}
+.footer-meta a{color:#fff}
+.footer-meta a:hover{color:#c3d3e8}
+.footer-meta .copyright{font-size:11.5px;letter-spacing:.6px}
+
+/* ---------- accessibility ---------- */
+
+.skip-link{
+  position:absolute;
+  left:-9999px;
+  top:0;
+  background:#123a6b;
+  color:#fff;
+  font-size:14px;
+  padding:12px 18px;
+  border-radius:0 0 6px 0;
+  z-index:20;
+}
+.skip-link:focus{left:0;color:#fff}
+
+/* Fields keep the designed focus treatment (border turns deep blue); links and
+   buttons get a ring, since the prototype gave them no focus affordance. */
+a:focus-visible,
+button:focus-visible{outline:2px solid #123a6b;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width:1024px){
+  .shell{padding-left:28px;padding-right:28px}
+
+  .hero{padding-top:64px}
+  .hero h1{font-size:48px;letter-spacing:-1.3px}
+  .hero-lede{font-size:18px}
+
+  .section-head h2,
+  .contact-pitch h2{font-size:32px;letter-spacing:-.8px}
+
+  .services{padding-top:80px}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+
+  .process{margin-top:80px}
+  .process .shell{padding-top:72px;padding-bottom:76px}
+  .process .section-head{margin-bottom:44px}
+  .stage-grid{grid-template-columns:repeat(2,1fr);gap:28px 24px}
+
+  .contact{padding-top:76px;padding-bottom:84px}
+  .contact-grid{grid-template-columns:1fr;gap:44px}
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width:640px){
+  .shell{padding-left:20px;padding-right:20px}
+
+  .site-header .shell{height:60px}
+  .site-nav{gap:0}
+  .site-nav .nav-link{display:none}
+
+  .hero{padding-top:48px}
+  .hero-inner{gap:22px}
+  .hero h1{font-size:36px;letter-spacing:-.9px}
+  .hero-lede{font-size:17px}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-actions .btn{width:100%}
+  .hero-meta{gap:6px 18px;font-size:11px}
+
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+  .section-head h2,
+  .contact-pitch h2{font-size:28px;letter-spacing:-.6px}
+
+  .services{padding-top:64px;scroll-margin-top:60px}
+  .services .section-head{padding-bottom:20px}
+  .services-count{padding-bottom:0}
+  .service-grid{grid-template-columns:1fr;gap:16px;margin-top:28px}
+  .service-card{padding:24px 22px 26px}
+
+  .process{margin-top:64px;scroll-margin-top:60px}
+  .process .shell{padding-top:56px;padding-bottom:60px}
+  .process .section-head{margin-bottom:32px}
+  .process-intro{max-width:none}
+  .stage-grid{grid-template-columns:1fr;gap:24px}
+
+  .contact{padding-top:60px;padding-bottom:64px;scroll-margin-top:60px}
+  .contact-pitch p{font-size:15.5px}
+  .brief-form{padding:24px 20px}
+  .field-row{grid-template-columns:1fr}
+  .form-actions{flex-direction:column;align-items:stretch;gap:12px}
+  .btn-submit{width:100%}
+  .form-note{text-align:center}
+
+  .site-footer .shell{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:16px;
+    padding-top:28px;
+    padding-bottom:28px;
+  }
+  .footer-meta{flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to content</a>
+
+<header class="site-header">
+  <div class="shell">
+    <a class="wordmark" href="#top">
+      <b>GAICOMTEL</b>
+      <span class="suffix mono">SRL</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#process">Process</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Start a brief</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero shell" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow mono">SOFTWARE ENGINEERING PARTNER</span>
+      <h1>Engineering teams for web, games, and AI.</h1>
+      <p class="hero-lede">GAICOMTEL SRL takes production systems from architecture to operation — web applications, game clients and services, machine-learning pipelines, and the cloud infrastructure underneath.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#contact">Start a project brief</a>
+        <a class="btn btn-secondary btn-lg" href="mailto:info@gaicomtel.com">info@gaicomtel.com</a>
+      </div>
+      <div class="hero-meta mono">
+        <span>REMOTE-FIRST DELIVERY</span>
+        <span>SENIOR ENGINEERS ONLY</span>
+        <span>FIXED-SCOPE OR RETAINED</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services shell" id="services">
+    <div class="section-head">
+      <h2>What we build</h2>
+      <span class="services-count mono">05 CAPABILITIES</span>
+    </div>
+    <div class="service-grid">
+
+      <article class="service-card">
+        <span class="ordinal mono">01</span>
+        <h3>Web app development</h3>
+        <p>Multi-tenant platforms, internal tools and customer portals. Typed APIs, event-driven services, and interfaces built to survive a decade of change.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="ordinal mono">02</span>
+        <h3>Game development</h3>
+        <p>Gameplay systems, editor tooling and live-service backends. Client, server and build pipeline owned by one team instead of three vendors.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="ordinal mono">03</span>
+        <h3>AI &amp; ML development</h3>
+        <p>Retrieval systems, model integration and evaluation harnesses — shipped with the data plumbing, guardrails and cost controls production actually requires.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="ordinal mono">04</span>
+        <h3>Cloud &amp; DevOps</h3>
+        <p>Infrastructure as code, CI/CD, observability and cost governance across AWS, Azure and GCP. Environments that are reproducible, not remembered.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="ordinal mono">05</span>
+        <h3>Technical consulting</h3>
+        <p>Architecture review, delivery audits and technical due diligence. You receive a written assessment with prioritised remediation, not a slide deck.</p>
+      </article>
+
+      <article class="service-card service-card--cta">
+        <span class="ordinal mono">—</span>
+        <h3>Not sure where the work starts?</h3>
+        <p>Send the problem rather than the specification. We scope it and tell you plainly what we would and would not build.</p>
+        <a class="cta-link" href="#contact">Send a brief →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="shell">
+      <div class="section-head">
+        <h2>How an engagement runs</h2>
+        <p class="process-intro">The same four stages regardless of discipline, so procurement and engineering are looking at the same plan.</p>
+      </div>
+      <div class="stage-grid">
+
+        <div class="stage">
+          <span class="label mono">01 / SCOPE</span>
+          <p>A working session to define the problem, the constraints and what success is measured against. No NDA theatre required to begin.</p>
+        </div>
+
+        <div class="stage">
+          <span class="label mono">02 / ARCHITECT</span>
+          <p>A written technical proposal: system design, stack decisions, delivery plan, team shape, and an estimate range we commit to.</p>
+        </div>
+
+        <div class="stage">
+          <span class="label mono">03 / BUILD</span>
+          <p>Two-week increments against a shared backlog. Working software in a staging environment from the second week onward.</p>
+        </div>
+
+        <div class="stage">
+          <span class="label mono">04 / OPERATE</span>
+          <p>Monitoring, on-call and continued iteration — or a documented handover to your own team. Agreed up front, not negotiated later.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="contact shell" id="contact">
+    <div class="contact-grid">
+
+      <div class="contact-pitch">
+        <h2>Send a project brief.</h2>
+        <p>Describe the problem and the constraints around it. An engineer who would work on the project reviews every brief and replies within two business days — with questions, a scope, or an honest referral elsewhere.</p>
+        <div class="direct">
+          <span class="label mono">DIRECT</span>
+          <a class="direct-email" href="mailto:info@gaicomtel.com">info@gaicomtel.com</a>
+          <span class="note">GAICOMTEL SRL · Republic of Moldova · working across EU and US time zones</span>
+        </div>
+      </div>
+
+      <form class="brief-form" id="brief-form" novalidate>
+        <div class="field-row">
+          <label class="field">FULL NAME
+            <input type="text" name="name" placeholder="Jane Doe" autocomplete="name" required>
+          </label>
+          <label class="field">COMPANY
+            <input type="text" name="company" placeholder="Acme GmbH" autocomplete="organization">
+          </label>
+        </div>
+
+        <label class="field">WORK EMAIL
+          <input type="email" name="email" placeholder="jane@acme.com" autocomplete="email" required>
+        </label>
+
+        <div class="field-row">
+          <label class="field">SERVICE NEEDED
+            <select name="service">
+              <option>Web app development</option>
+              <option>Game development</option>
+              <option>AI &amp; ML development</option>
+              <option>Cloud &amp; DevOps</option>
+              <option>Technical consulting</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label class="field">TIMELINE
+            <select name="timeline">
+              <option>Starting immediately</option>
+              <option>Within a quarter</option>
+              <option>This year</option>
+              <option>Exploratory</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">PROJECT OUTLINE
+          <textarea name="outline" rows="5" placeholder="What are you building, what exists today, and what is blocking it?" required></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-submit" type="submit">Send brief</button>
+          <span class="form-note">Held in confidence. No mailing list.</span>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-mark">
+      <b>GAICOMTEL</b>
+      <span class="suffix mono">SRL</span>
+    </div>
+    <div class="footer-meta">
+      <a href="mailto:info@gaicomtel.com">info@gaicomtel.com</a>
+      <span class="copyright mono">© 2026 GAICOMTEL SRL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONTACT = 'info@gaicomtel.com';
+
+  var form = document.getElementById('brief-form');
+  var status = document.getElementById('form-status');
+  if (!form) return;
+
+  function show(message) {
+    status.textContent = message;
+    status.hidden = false;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    // Native validation, triggered manually so the messages stay consistent.
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var data = new FormData(form);
+    var name = (data.get('name') || '').trim();
+    var company = (data.get('company') || '').trim();
+    var email = (data.get('email') || '').trim();
+    var service = data.get('service') || '';
+    var timeline = data.get('timeline') || '';
+    var outline = (data.get('outline') || '').trim();
+
+    var subject = 'Project brief — ' + service + (company ? ' — ' + company : '');
+
+    var body = [
+      'Name:     ' + name,
+      'Company:  ' + (company || '—'),
+      'Email:    ' + email,
+      'Service:  ' + service,
+      'Timeline: ' + timeline,
+      '',
+      'Project outline',
+      '---------------',
+      outline,
+      ''
+    ].join('\r\n');
+
+    window.location.href =
+      'mailto:' + CONTACT +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+
+    show('Opening your email client with the brief addressed to ' + CONTACT + '. If nothing happens, send it there directly.');
+  });
+})();
+</script>
+
+</body>
+</html>
